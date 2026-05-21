@@ -1,0 +1,494 @@
+/* ── Neue Machina — primary UI + technical headings ── */
+@import url('https://api.fontshare.com/v2/css?f[]=neue-machina@300,400,500,700,800&display=swap');
+/* ── Instrument Serif — luxury editorial italic headings ── */
+/* ── Manrope — readable light body copy ── */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@source "../src";
+
+@theme {
+  --color-saffron: #F97316;
+  --color-saffron-light: #FB923C;
+  --color-saffron-pale: #FFF7ED;
+  --color-gold: #EAB308;
+  --color-cream: #FAF9F5;
+  --color-cream-warm: #FFFDF9;
+  --color-ink: #111827;
+  --font-sans: 'Neue Machina', 'Manrope', sans-serif;
+  --font-display: 'Neue Machina', sans-serif;
+  --font-editorial: 'Instrument Serif', serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM TOKENS
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --saffron:        #F97316;
+  --saffron-light:  #FB923C;
+  --saffron-pale:   #FFF7ED;
+  --gold:           #EAB308;
+  --gold-pale:      #FEFCE8;
+  --cream:          #FAF9F5;
+  --cream-warm:     #FFFDF9;
+  --ink:            #111827;
+  --border-ink:     #111827;
+  --text-muted:     #4B5563;
+  --text-light:     #9CA3AF;
+  --border-soft:    #E5E7EB;
+
+  /* Global Layout Center System — Strict Safeguards */
+  --container-max:   1440px;
+  /* Central spacing: Mobile=16px, Tablet=32px, Desktop=48px */
+  --container-pad-x: clamp(1rem, 3.5vw, 3rem);
+  --section-py:      clamp(4.5rem, 8vw, 7.5rem);
+  --section-py-sm:   clamp(2.5rem, 4.5vw, 4rem);
+
+  /* Tactical Card Geometry */
+  --radius-card:     24px;
+  --radius-btn:      12px;
+  --radius-pill:     9999px;
+  --gap-grid:        32px;
+
+  /* Editorial Offset Shadows */
+  --shadow-brutal:   4px 4px 0px #111827;
+  --shadow-brutal-lg: 8px 8px 0px #111827;
+  --shadow-brutal-saffron: 4px 4px 0px #F97316;
+  --shadow-brutal-hover: 1px 1px 0px #111827;
+  --shadow-premium:  0 20px 48px rgba(17, 24, 39, 0.06), 0 4px 12px rgba(17, 24, 39, 0.02);
+
+  /* Performance Transitions */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:    cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE RESET & CANVAS STYLING
+   ═══════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: 'Neue Machina', 'Manrope', sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Neue Machina', 'Manrope', sans-serif;
+  font-feature-settings: 'ss01' 1, 'ss02' 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STRICT STABLE LAYOUT CONTAINERS — Center Safeguards
+   ═══════════════════════════════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+.container-sm {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+.container-md {
+  width: 100%;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+.section-py    { padding-top: var(--section-py); padding-bottom: var(--section-py); }
+.section-py-sm { padding-top: var(--section-py-sm); padding-bottom: var(--section-py-sm); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   TACTILE GRAPH PAPER GRID & GRAIN OVERLAYS — Performance Optimized
+   ═══════════════════════════════════════════════════════════════════ */
+.editorial-canvas {
+  position: relative;
+  background-color: var(--cream);
+}
+
+/* Subtle blueprint technical grid overlay */
+.editorial-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(17, 24, 39, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pure CSS high-end fractal noise overlay. Kept at 0.03 opacity for high speed. */
+.grain-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  content: "";
+  opacity: 0.035;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+   ═══════════════════════════════════════════════════════════════════ */
+.font-display   { font-family: 'Neue Machina', sans-serif; font-feature-settings: 'ss01' 1; }
+.font-editorial { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+.font-editorial-reg { font-family: 'Instrument Serif', serif; font-weight: 400; }
+.font-body      { font-family: 'Manrope', sans-serif; font-weight: 300; }
+.font-body-med  { font-family: 'Manrope', sans-serif; font-weight: 500; }
+.font-body-bold { font-family: 'Manrope', sans-serif; font-weight: 700; }
+
+/* Sanskrit / Cultural Glyph details */
+.spiritual-glyph {
+  font-family: 'Instrument Serif', serif;
+  font-style: normal;
+  font-size: 24px;
+  color: var(--saffron);
+  opacity: 0.65;
+  user-select: none;
+}
+
+/* Typography Highlighters */
+.text-highlight-orange {
+  position: relative;
+  display: inline-block;
+  background-color: var(--saffron-pale);
+  border-bottom: 2px solid var(--saffron);
+  padding: 0 4px;
+  color: var(--ink);
+}
+
+.text-highlight-black {
+  display: inline-block;
+  background-color: var(--ink);
+  color: var(--cream);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Reusable section header pill */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--cream-warm);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  margin-bottom: 20px;
+  box-shadow: 2px 2px 0 var(--ink);
+  user-select: none;
+}
+
+.section-label-dark {
+  border-color: #FFFDF9;
+  background: var(--ink);
+  color: #FFFDF9;
+  box-shadow: 2px 2px 0 var(--saffron);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BRUTALIST TACTILE COMPONENT SYSTEM
+   ═══════════════════════════════════════════════════════════════════ */
+.border-brutal {
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s var(--ease-editorial);
+}
+
+.border-brutal:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* cause card container styled specifically */
+.card-brutal {
+  background: var(--cream-warm);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-brutal);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring);
+}
+
+.card-brutal:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--saffron);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   EDITORIAL BUTTONS — Double Outline / Tactical offset
+   ═══════════════════════════════════════════════════════════════════ */
+.btn-brutal-primary {
+  background: var(--saffron);
+  color: #FFFDF9;
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 800;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  padding: 0.8rem 1.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.2s var(--ease-editorial), box-shadow 0.2s var(--ease-editorial);
+}
+
+.btn-brutal-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn-brutal-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-brutal-secondary {
+  background: var(--cream-warm);
+  color: var(--ink);
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 800;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-btn);
+  padding: 0.8rem 1.8rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.2s var(--ease-editorial), box-shadow 0.2s var(--ease-editorial);
+}
+
+.btn-brutal-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--saffron);
+  border-color: var(--ink);
+}
+
+.btn-brutal-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--saffron);
+}
+
+/* Mini outline pills for navbar links */
+.btn-brutal-outline-pill {
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Neue Machina', sans-serif;
+  font-weight: 800;
+  border-radius: 99px;
+  padding: 0.5rem 1.2rem;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-editorial);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.btn-brutal-outline-pill:hover {
+  background: var(--saffron);
+  color: #FFFDF9;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PRESET AMOUNT CHIPS — Brutalist Checkouts
+   ═══════════════════════════════════════════════════════════════════ */
+.amount-chip-brutal {
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--cream-warm);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-editorial);
+  font-size: 15px;
+  text-align: center;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.amount-chip-brutal:hover,
+.amount-chip-brutal.active {
+  background: var(--saffron);
+  color: #FFFDF9;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FILTER CHIPS
+   ═══════════════════════════════════════════════════════════════════ */
+.filter-chip-brutal {
+  padding: 0.5rem 1.3rem;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1.5px solid var(--ink);
+  background: var(--cream-warm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-editorial);
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.filter-chip-brutal:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--saffron);
+}
+
+.filter-chip-brutal.active {
+  background: var(--ink);
+  color: var(--cream-warm);
+  box-shadow: 3px 3px 0 var(--saffron);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PROGRESS TRACKS
+   ═══════════════════════════════════════════════════════════════════ */
+.progress-bar-brutal {
+  height: 8px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill-brutal {
+  height: 100%;
+  background: var(--saffron);
+  border-right: 1.5px solid var(--ink);
+  border-radius: 99px;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SHIMMER LOADERS
+   ═══════════════════════════════════════════════════════════════════ */
+.shimmer-brutal {
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmerAnim 1.8s infinite linear;
+  border: 1.5px solid var(--ink);
+}
+@keyframes shimmerAnim {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PERFORMANCE-SAFE LIGHT GPU ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════ */
+.diya-glow-brutal {
+  animation: diyaPulseBrutal 3s ease-in-out infinite alternate;
+}
+@keyframes diyaPulseBrutal {
+  from { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.4)); transform: scale(1); }
+  to   { filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.65)); transform: scale(1.04); }
+}
+
+@keyframes floatCard {
+  from { transform: translateY(0px) rotate(var(--rotate, 0deg)); }
+  to   { transform: translateY(-8px) rotate(var(--rotate, 0deg)); }
+}
+
+@keyframes floatCardRev {
+  from { transform: translateY(0px) rotate(var(--rotate, 0deg)); }
+  to   { transform: translateY(8px) rotate(var(--rotate, 0deg)); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes livePulseBrutal {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%       { transform: scale(1.3); opacity: 0.5; }
+}
+
+@keyframes spinTechnical {
+  to { transform: rotate(360deg); }
+}
+
+.fade-in-up { animation: fadeInUp 0.6s var(--ease-editorial) both; }
+.fade-in     { animation: fadeIn 0.4s ease both; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); border-left: 1.5px solid var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--cream); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--saffron); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   RESPONSIVE LAYOUT SAFEGUARDS
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  :root {
+    --gap-grid: 24px;
+    --radius-card: 20px;
+    --container-pad-x: 2rem; /* 32px tablet */
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gap-grid: 16px;
+    --radius-card: 16px;
+    --container-pad-x: 1rem; /* 16px mobile */
+  }
+  .btn-brutal-primary, .btn-brutal-secondary {
+    padding: 0.7rem 1.4rem;
+    font-size: 12px;
+  }
+}
